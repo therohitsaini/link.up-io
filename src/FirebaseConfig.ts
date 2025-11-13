@@ -1,0 +1,27 @@
+// src/firebaseConfig.ts
+import { initializeApp } from "firebase/app";
+import { getFirestore } from "firebase/firestore";
+import { getAuth } from "firebase/auth";
+import { getDatabase } from "firebase/database";
+
+const FirebaseConfig = {
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID,
+  databaseURL: "https://link-up-chat-application-default-rtdb.asia-southeast1.firebasedatabase.app",
+};
+if (!FirebaseConfig.apiKey || !FirebaseConfig.authDomain ||
+  !FirebaseConfig.projectId ||
+  !FirebaseConfig.storageBucket ||
+  !FirebaseConfig.messagingSenderId ||
+  !FirebaseConfig.appId) {
+  throw new Error("Missing Firebase configuration in environment variables");
+}
+
+const app = initializeApp(FirebaseConfig);
+export const db = getFirestore(app);
+export const auth = getAuth(app);
+export const rtdb = getDatabase(app);
